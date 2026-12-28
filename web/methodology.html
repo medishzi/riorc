@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>riORC method: equations, assumptions and limits</title>
+<meta name="description" content="How riORC calculates ORC cycles, what it assumes, how accurate its properties are and where it should not be used.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">riORC</a><nav aria-label="Main"><a href="index.html">Product</a><a href="app.html">Calculator</a><a href="methodology.html" aria-current="page">Method</a><a href="index.html#pricing">Pricing</a><a href="index.html#pilot">Free pilot</a></nav></div></header>
+
+<main class="wrap"><section>
+<h1>Method and limits</h1>
+<h2>Fluid properties</h2>
+<p>The browser uses the Peng-Robinson equation of state with ideal-gas heat capacities taken as linear in temperature, and the Yamada-Gunn form of the Rackett equation for liquid density. The Python server switches to CoolProp reference equations when that library is installed.</p>
+<p>Check of the built-in model at atmospheric pressure. The reference values were entered from general property data and should be confirmed against CoolProp or REFPROP.</p>
+<div class="scroll"><table><thead><tr><th>Fluid</th><th>Boiling point, model °C</th><th>Reference °C</th><th>Latent heat, model kJ/kg</th><th>Reference kJ/kg</th></tr></thead><tbody id="val"></tbody></table></div>
+<h2 style="margin-top:32px">Cycle</h2>
+<p>Subcritical cycle: pump, optional recuperator, preheater, evaporator, superheater, turbine, condenser. Evaporating temperature is chosen to maximise net power. The working-fluid flow is limited by the evaporator pinch and by the minimum source outlet temperature.</p>
+<p>Net power is turbine shaft power times generator efficiency, minus pump power divided by a motor efficiency of 0.95. Cooling-system auxiliaries are not deducted.</p>
+<p>Pressure drop raises the pump discharge pressure above the turbine inlet pressure, and raises the turbine back pressure above the condensing pressure. Boiling temperature is taken at the mean evaporator pressure.</p>
+<h2>Sizing and cost</h2>
+<p>Areas come from zone-by-zone log-mean temperature differences with fixed overall heat-transfer coefficients that depend on the source type. CAPEX is area times unit cost plus power times unit cost, multiplied by an installation factor, with an uplift for A3 fluids.</p>
+<h2>What this tool does not do</h2>
+<p>It does not model supercritical cycles, mixtures, turbine off-design behaviour, material compatibility, fluid decomposition temperature or lubricant interaction. Safety class and GWP values must be confirmed against the current edition of the applicable standard and regulation before any design decision. PFAS flags indicate fluorinated molecules and are not a legal classification.</p>
+<p>Validation against the underlying thesis results and against plant measurements is still to be done.</p>
+</section></main>
+<footer><div class="wrap">riORC, Retrofit and Intelligent ORC Copilot. Screening estimates for early-stage studies, not a substitute for detailed design.</div></footer>
+<script src="assets/js/data.js"></script><script src="assets/js/engine.js"></script><script src="assets/js/method.js"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>riORC: ORC retrofit screening for waste heat recovery</title>
+<meta name="description" content="Compare working fluids, pressure drops and investment for 10 to 150 kW ORC waste-heat recovery, in your browser.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">riORC</a><nav aria-label="Main"><a href="index.html" aria-current="page">Product</a><a href="app.html">Calculator</a><a href="methodology.html">Method</a><a href="index.html#pricing">Pricing</a><a href="index.html#pilot">Free pilot</a></nav></div></header>
+
+<main>
+<section><div class="wrap hero">
+<div>
+<h1>Choose the right fluid before you pay for the engineering</h1>
+<p class="lead">riORC screens Organic Rankine Cycle retrofits from 10 to 150 kW: replacement fluids for R245fa, real pressure drops, exchanger area and investment, in seconds.</p>
+<p><a class="btn" href="app.html">Open the calculator</a> <a class="btn alt" href="#pilot">Ask for a free pilot audit</a></p>
+</div>
+<figure class="figure">
+<div class="field"><label for="hero-t">Heat source temperature <output id="hero-t-out">150 °C</output></label><input id="hero-t" type="range" min="100" max="220" value="150"></div>
+<div id="hero-ts"></div>
+<dl class="readout" id="hero-read" aria-live="polite"></dl>
+<figcaption class="note">Calculated live: thermal oil at 8 kg/s, 2 % pressure drop, best non-flammable fluid for net power.</figcaption>
+</figure>
+</div></section>
+<section><div class="wrap">
+<h2>Three expensive questions, answered early</h2>
+<div class="rows">
+<div><h3>What replaces R245fa?</h3><p>R245fa has a high global warming potential. Compare it with HFO, HCFO and hydrocarbon candidates on power, safety class, GWP and PFAS status side by side.</p></div>
+<div><h3>What do pressure drops cost you?</h3><p>Textbook cycles assume ideal exchangers. Set 0 to 5 % loss in the preheater, evaporator and condenser and see the change in net power for each fluid.</p></div>
+<div><h3>Is it worth the investment?</h3><p>Exchanger areas, the area-per-power index, CAPEX, payback and a Pareto front of efficiency against cost, with every cost assumption open for you to edit.</p></div>
+</div>
+</div></section>
+<section id="pricing"><div class="wrap">
+<h2>Pricing</h2>
+<div class="rows">
+<div><h3>Feasibility report<br>€500 to €2,000 per project</h3><p>For ESCOs and for ceramic, glass and food plants: a reviewed waste-heat recovery study for your site and operating data.</p></div>
+<div><h3>Professional subscription<br>€79 to €299 per month</h3><p>For consultancies and designers: live calculator, fluid database, pressure-drop comparison, CSV batch upload and PDF reports with your client's brand. A limited free tier stays available.</p></div>
+<div><h3>API licence<br>Annual, by units or calls</h3><p>For turbine, pump and exchanger makers who want the calculation core inside their own quotation software.</p></div>
+</div>
+<p class="note">Planned prices. Online payment is not yet enabled; the calculator on this site is open while the pilot runs.</p>
+</div></section>
+<section id="pilot"><div class="wrap split">
+<div><h2>Free pilot audit</h2><p>We are looking for three consultancies or plants to test riORC on a real case. You get a screening study; we ask for honest feedback.</p><p>The computational core started from thesis research at the University of Padova.</p></div>
+<form class="pilot" id="pilot-form">
+<label>Company <input type="text" name="company" required></label>
+<label>Your email <input type="email" name="email" required></label>
+<label>Heat source (temperature, flow, hours per year) <textarea name="source" rows="4" required></textarea></label>
+<button class="btn" type="submit">Prepare request</button>
+<p class="note" id="pilot-status" role="status"></p>
+</form>
+</div></section>
+</main>
+<footer><div class="wrap">riORC, Retrofit and Intelligent ORC Copilot. Screening estimates for early-stage studies, not a substitute for detailed design.</div></footer>
+<script src="assets/js/config.js"></script><script src="assets/js/data.js"></script><script src="assets/js/engine.js"></script><script src="assets/js/charts.js"></script><script src="assets/js/landing.js"></script>
+</body>
+</html>

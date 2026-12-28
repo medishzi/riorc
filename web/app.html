@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>riORC calculator: working fluid and pressure drop screening</title>
+<meta name="description" content="Live ORC screening calculator with fluid comparison, T-s diagram, pressure drop sensitivity and Pareto front.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="index.html">riORC</a><nav aria-label="Main"><a href="index.html">Product</a><a href="app.html" aria-current="page">Calculator</a><a href="methodology.html">Method</a><a href="index.html#pricing">Pricing</a><a href="index.html#pilot">Free pilot</a></nav></div></header>
+
+<main class="wrap app">
+<form class="controls" id="controls" aria-label="Plant inputs" onsubmit="return false"><div class="field"><label for="source">Heat source</label><select id="source" data-input="source"><option value="thermal_oil">Thermal oil</option><option value="flue_gas">Flue gas</option><option value="hot_water">Pressurised hot water</option></select></div><div class="field"><label for="t_source">Source temperature <output for="t_source">150 °C</output></label><input type="range" id="t_source" data-input="t_source" data-unit="°C" min="80" max="350" step="1" value="150"></div><div class="field"><label for="m_source">Source mass flow <output for="m_source">8 kg/s</output></label><input type="range" id="m_source" data-input="m_source" data-unit="kg/s" min="0.5" max="40" step="0.5" value="8"></div><div class="field"><label for="t_source_min">Minimum outlet temperature <output for="t_source_min">70 °C</output></label><input type="range" id="t_source_min" data-input="t_source_min" data-unit="°C" min="40" max="200" step="1" value="70"></div><div class="field"><label for="t_cool_in">Cooling water inlet <output for="t_cool_in">20 °C</output></label><input type="range" id="t_cool_in" data-input="t_cool_in" data-unit="°C" min="0" max="40" step="1" value="20"></div><div class="field"><label for="dp_h">Pressure drop, preheater and evaporator <output for="dp_h">2 %</output></label><input type="range" id="dp_h" data-input="dp_h" data-unit="%" min="0" max="5" step="0.25" value="2"></div><div class="field"><label for="dp_c">Pressure drop, condenser <output for="dp_c">2 %</output></label><input type="range" id="dp_c" data-input="dp_c" data-unit="%" min="0" max="5" step="0.25" value="2"></div><div class="field"><label for="recup">Recuperator effectiveness (0 = none) <output for="recup">0 </output></label><input type="range" id="recup" data-input="recup" data-unit="" min="0" max="0.9" step="0.05" value="0"></div><details><summary>Machine and exchangers</summary><div class="field"><label for="eta_t">Turbine isentropic efficiency</label><input type="number" id="eta_t" data-input="eta_t" value="0.8" step="0.01"></div><div class="field"><label for="eta_p">Pump efficiency</label><input type="number" id="eta_p" data-input="eta_p" value="0.65" step="0.01"></div><div class="field"><label for="eta_g">Generator efficiency</label><input type="number" id="eta_g" data-input="eta_g" value="0.95" step="0.01"></div><div class="field"><label for="pinch_h">Hot-side pinch, K</label><input type="number" id="pinch_h" data-input="pinch_h" value="10" step="any"></div><div class="field"><label for="pinch_c">Condenser pinch, K</label><input type="number" id="pinch_c" data-input="pinch_c" value="5" step="any"></div><div class="field"><label for="superheat">Superheat, K</label><input type="number" id="superheat" data-input="superheat" value="5" step="any"></div><div class="field"><label for="subcool">Subcooling, K</label><input type="number" id="subcool" data-input="subcool" value="3" step="any"></div><div class="field"><label for="dt_cool">Cooling water rise, K</label><input type="number" id="dt_cool" data-input="dt_cool" value="8" step="any"></div><div class="field"><label for="dp_r">Recuperator pressure drop, %</label><input type="number" id="dp_r" data-input="dp_r" value="1" step="any"></div></details><details><summary>Cost assumptions</summary><div class="field"><label for="hours">Operating hours per year</label><input type="number" id="hours" data-input="hours" value="7500" step="any"></div><div class="field"><label for="price">Electricity value, €/MWh</label><input type="number" id="price" data-input="price" value="140" step="any"></div><div class="field"><label for="hx_cost">Exchanger cost, €/m²</label><input type="number" id="hx_cost" data-input="hx_cost" value="450" step="any"></div><div class="field"><label for="exp_cost">Expander, generator and pump, €/kW</label><input type="number" id="exp_cost" data-input="exp_cost" value="1200" step="any"></div><div class="field"><label for="bop">Installation factor</label><input type="number" id="bop" data-input="bop" value="1.6" step="any"></div><div class="field"><label for="atex">ATEX uplift for A3 fluids, %</label><input type="number" id="atex" data-input="atex" value="15" step="any"></div><div class="field"><label for="om">Maintenance, % of CAPEX per year</label><input type="number" id="om" data-input="om" value="2" step="any"></div><div class="field"><label for="rate">Discount rate, %</label><input type="number" id="rate" data-input="rate" value="7" step="any"></div><div class="field"><label for="years">Lifetime, years</label><input type="number" id="years" data-input="years" value="15" step="1"></div><p class="note">Placeholders for screening. Replace them with supplier quotes.</p></details><div class="actions" style="margin-top:12px"><button class="btn alt" type="button" id="reset">Reset inputs</button></div></form>
+<div style="min-width:0">
+<div class="print-only"><img id="print-logo" alt="" hidden><h1 id="print-title">ORC screening report</h1><p id="print-meta"></p></div>
+<h1 class="no-print" style="font-size:1.7rem">Screening calculator</h1>
+<div class="block no-print">
+<h2 style="font-size:1.1rem"><label for="question">Ask in plain language</label></h2>
+<form class="ask" id="ask"><input id="question" type="text" dir="auto" maxlength="1000" placeholder="Best non-flammable replacement for R245fa at 160 °C with 2% pressure drop"><button class="btn">Run question</button></form>
+<p class="note">English, Italian or Persian keywords. Numbers always come from the cycle model.</p>
+<div id="answer" dir="auto" role="status" hidden></div>
+</div>
+<div class="block" id="summary">
+<h2 style="font-size:1.3rem" id="sum-title">Result</h2>
+<div id="warnings" role="status"></div>
+<dl class="readout" id="read" aria-live="polite"></dl>
+<div id="ts" style="max-width:640px;margin-top:12px"></div>
+<div class="scroll"><table id="detail"></table></div>
+</div>
+<div class="block"><h2 style="font-size:1.3rem">Fluid comparison</h2>
+<p class="note no-print">Select a fluid name to show its cycle above.</p>
+<div class="scroll"><table id="compare"></table></div></div>
+<div class="block"><h2 style="font-size:1.3rem">Effect of pressure drop</h2><p class="note">Equal loss on the hot and condenser sides, four strongest fluids.</p><div class="chart" id="dp-chart"></div></div>
+<div class="block"><h2 style="font-size:1.3rem">Efficiency against investment</h2><p class="note">Selected fluid, varying pinch points and recuperation. Red points are not beaten on both cost and efficiency.</p><div class="chart" id="pareto"></div></div>
+<div class="block no-print"><h2 style="font-size:1.3rem">Client report</h2>
+<div class="split" style="gap:12px"><div class="field"><label for="client">Client company</label><input type="text" id="client"></div><div class="field"><label for="logo">Client logo (stays on this device)</label><input type="file" id="logo" accept="image/png,image/jpeg,image/svg+xml,image/webp"></div></div>
+<button class="btn" type="button" id="print">Print or save as PDF</button></div>
+<div class="block no-print"><h2 style="font-size:1.3rem">Batch cases from CSV</h2>
+<p class="note">Columns: case, fluid, then any input such as t_source, m_source, dp_h. Up to 200 rows, processed in your browser.</p>
+<div class="field"><label for="csv">CSV file</label><input type="file" id="csv" accept=".csv,text/csv"></div>
+<div class="actions"><button class="btn alt" type="button" id="sample">Download example CSV</button><button class="btn alt" type="button" id="export">Export comparison CSV</button></div>
+<p class="note" id="csv-status" role="status"></p></div>
+</div>
+</main>
+<footer><div class="wrap">riORC, Retrofit and Intelligent ORC Copilot. Screening estimates for early-stage studies, not a substitute for detailed design.</div></footer>
+<script src="assets/js/data.js"></script><script src="assets/js/engine.js"></script><script src="assets/js/copilot.js"></script><script src="assets/js/charts.js"></script><script src="assets/js/app.js"></script>
+</body>
+</html>
