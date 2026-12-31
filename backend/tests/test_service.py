@@ -36,8 +36,8 @@ class Batch(unittest.TestCase):
         out = service.batch("case,fluid,t_source\nA,R245fa,150\n=cmd,nope,150\n", "pr")
         lines = out.strip().splitlines()
         self.assertEqual(len(lines), 3)
-        self.assertIn("A,R245fa,True", lines[1])
-        self.assertTrue(lines[2].startswith("'=cmd,?,False"))
+        self.assertIn("A,R245fa,simple,True", lines[1])
+        self.assertTrue(lines[2].startswith("'=cmd,?,,False"))
 
     def test_empty_rejected(self):
         with self.assertRaises(ValueError):

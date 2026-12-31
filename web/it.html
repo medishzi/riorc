@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'self'">
+<title>riORC: valutazione ORC per il recupero del calore di scarto</title>
+<meta name="description" content="Valutazione preliminare di impianti ORC: fluidi, schemi di ciclo, perdite di carico, exergia e tempo di ritorno.">
+<link rel="canonical" href="https://riorc.tech/it.html">
+<meta property="og:type" content="website"><meta property="og:url" content="https://riorc.tech/it.html"><meta property="og:title" content="riORC: valutazione ORC per il recupero del calore di scarto"><meta property="og:description" content="Valutazione preliminare di impianti ORC: fluidi, schemi di ciclo, perdite di carico, exergia e tempo di ritorno.">
+<link rel="alternate" hreflang="en" href="https://riorc.tech/">
+<link rel="alternate" hreflang="it" href="https://riorc.tech/it.html">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="top"><div class="wrap"><a class="brand" href="it.html">riORC</a><nav aria-label="Principale"><a href="it.html" aria-current="page">Prodotto</a><a href="app.html">Calcolatore (EN)</a><a href="methodology.html">Metodo (EN)</a><a href="it.html#impact">Impatto</a><a href="it.html#roadmap">Piano</a><a href="it.html#pilot">Audit pilota</a><a href="index.html" lang="en" hreflang="en">English</a></nav></div></header>
+<main>
+<div class="band"><div class="wrap">
+<div class="hero">
+<div>
+<h1>Dal calore di scarto all'elettricità: valutalo prima di pagare la progettazione</h1>
+<p class="lead">riORC modella retrofit con ciclo Rankine organico da 10 a 150 kW e oltre: fluido, schema del ciclo, perdite di carico, pinch point, perdite di exergia e tempo di ritorno, direttamente nel browser.</p>
+<p><a class="btn" href="app.html">Apri il calcolatore</a> <a class="btn alt" href="#pilot">Richiedi un audit pilota gratuito</a></p>
+</div>
+<div class="plant">
+<div class="switches">
+<div class="field"><label for="hero-t">Temperatura della sorgente <output id="hero-t-out">160 °C</output></label><input id="hero-t" type="range" min="110" max="220" value="160"></div>
+<fieldset class="seg" id="hero-layout"><legend>Schema del ciclo</legend><button type="button" data-v="simple" aria-pressed="false">Semplice</button><button type="button" data-v="closed_fwh" aria-pressed="false">Rigeneratore a superficie</button><button type="button" data-v="open_fwh" aria-pressed="true">Rigeneratore a miscela</button></fieldset>
+<fieldset class="seg" id="hero-objective"><legend>Obiettivo</legend><button type="button" data-v="power" aria-pressed="true">Massima potenza</button><button type="button" data-v="efficiency" aria-pressed="false">Massimo rendimento</button></fieldset>
+</div>
+<p class="swipe">Scorri lo schema di lato per vedere tutto l'impianto.</p>
+<div id="hero-pfd"></div>
+<dl class="readout" id="hero-read" aria-live="polite"></dl>
+<p class="sub note" style="color:#aab4d8">Calcolo in tempo reale: olio diatermico a 8 kg/s, R1233zd(E), perdita di carico 2 %. Cambia obiettivo: un ciclo più efficiente può produrre meno elettricità.</p>
+</div>
+</div>
+</div></div>
+
+<section><div class="wrap">
+<h2>Tre domande costose, con risposta subito</h2>
+<div class="rows">
+<div><h3>Cosa sostituisce l'R245fa?</h3><p>Quattordici fluidi candidati, tra idrofluoroolefine e idrocarburi, confrontati per potenza, classe di sicurezza, GWP e indicazione PFAS.</p></div>
+<div><h3>Quale schema conviene costruire?</h3><p>Semplice, con recuperatore, con rigeneratore a superficie o a miscela sulla stessa sorgente, ciascuno al proprio ottimo. Più rendimento non significa sempre più elettricità, e riORC mostra la differenza.</p></div>
+<div><h3>Dove si perde l'energia?</h3><p>Un bilancio exergetico che rende conto di ogni kilowatt della sorgente, per investire il prossimo euro nel componente giusto.</p></div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Come si svolge uno studio preliminare</h2>
+<ol class="steps">
+<li><h3>Descrivi il calore</h3><p>Tipo di sorgente, temperatura, portata, temperatura minima di uscita e ore di funzionamento.</p></li>
+<li><h3>Confronta le soluzioni</h3><p>Ogni fluido e schema è ottimizzato rispettando pinch e perdite di carico.</p></li>
+<li><h3>Verifica l'economia</h3><p>Superfici di scambio, investimento, tempo di ritorno e VAN con i tuoi prezzi.</p></li>
+<li><h3>Consegna il rapporto</h3><p>Stampa o salva in PDF con nome e logo del cliente.</p></li>
+</ol>
+</div></section>
+
+<section id="impact"><div class="wrap">
+<h2>Cosa può produrre un impianto</h2>
+<div class="impact">
+<form id="impact-form">
+<div class="field"><label for="i-t">Temperatura della sorgente, °C</label><input type="number" id="i-t" value="180" min="100" max="300"></div>
+<div class="field"><label for="i-m">Portata di olio diatermico, kg/s</label><input type="number" id="i-m" value="6" min="0.5" max="50" step="0.5"></div>
+<div class="field"><label for="i-h">Ore di funzionamento all'anno</label><input type="number" id="i-h" value="7000" min="100" max="8760" step="100"></div>
+<div class="field"><label for="i-f">Fattore di emissione della rete, kg CO₂ per kWh</label><input type="number" id="i-f" value="0.20" min="0" max="1.2" step="0.01"></div>
+</form>
+<div>
+<dl class="readout" id="impact-out" aria-live="polite"></dl>
+<p class="note">Si assume che l'elettricità sostituisca il prelievo dalla rete. Il valore predefinito è vicino a quello italiano nel <a href="https://www.isprambiente.gov.it/resolveuid/a22f1ad7f5444073906015761c312f92" rel="noopener">rapporto ISPRA 430/2026</a>; modificalo per altri Paesi. È una stima, non un risparmio misurato.</p>
+</div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<h2>Cosa è verificato oggi</h2>
+<p>Valutatori e ingegneri devono sapere quanto fidarsi di ogni numero.</p>
+<div class="scroll"><table class="status"><tbody>
+<tr><th scope="row">I bilanci di energia ed exergia chiudono per ogni schema</th><td>Verificato</td><td>Test automatici</td></tr>
+<tr><th scope="row">I motori nel browser e in Python danno gli stessi risultati</th><td>Verificato</td><td>Test automatici</td></tr>
+<tr><th scope="row">Temperature di ebollizione e calori latenti dei fluidi</th><td>Controllato</td><td>Rispetto a valori di riferimento generali, <a href="methodology.html">vedi la tabella</a></td></tr>
+<tr><th scope="row">Risultati del ciclo rispetto a CoolProp o REFPROP</th><td>Previsto</td><td>Prossima fase di validazione</td></tr>
+<tr><th scope="row">Modello a carico parziale</th><td>Semplificato</td><td>Pressione variabile con turbina fissa; non ancora confrontato con una macchina reale</td></tr>
+<tr><th scope="row">Risultati rispetto a misure di impianto</th><td>Non ancora</td><td>È lo scopo degli audit pilota</td></tr>
+<tr><th scope="row">Costi delle apparecchiature</th><td>Indicativi</td><td>Modificabili, da sostituire con offerte dei fornitori</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section id="roadmap"><div class="wrap">
+<h2>Piano di sviluppo</h2>
+<div class="rows">
+<div><h3>Disponibile ora</h3><p>Calcolatore preliminare, 14 fluidi, quattro schemi, analisi exergetica, un anno a carico parziale, incertezza del ritorno, preselezione dell'espansore, mappa di convenienza per sorgente, fronte di Pareto, CSV e rapporti per il cliente.</p></div>
+<div><h3>Prossimi passi</h3><p>Validazione su dati di riferimento e casi pubblicati; audit pilota con consulenti e impianti industriali; correlazioni di costo basate sui fornitori.</p></div>
+<div><h3>Più avanti</h3><p>Miscele di fluidi e un'API di calcolo in licenza per i costruttori.</p></div>
+</div>
+<h2 style="margin-top:40px">Prezzi previsti</h2>
+<div class="rows">
+<div><h3>Studio di fattibilità</h3><p>Da 500 a 2.000 € a progetto, per ESCo e impianti industriali.</p></div>
+<div><h3>Abbonamento professionale</h3><p>Da 79 a 299 € al mese, con un livello gratuito limitato.</p></div>
+<div><h3>Licenza API</h3><p>Annuale, a unità o chiamate, per costruttori di turbine, pompe e scambiatori.</p></div>
+</div>
+</div></section>
+
+<section id="pilot"><div class="wrap split">
+<div><h2>Audit pilota gratuito</h2><p>Cerchiamo tre società di consulenza o impianti per provare riORC su un caso reale. Ricevi uno studio preliminare; chiediamo un parere sincero.</p>
+<h3 style="margin-top:28px">Chi c'è dietro</h3><p>riORC è sviluppato da Mehdi a partire da una ricerca di tesi sui cicli ORC all'Università di Padova. È un progetto indipendente, non un prodotto ufficiale dell'Ateneo.</p></div>
+<form class="pilot" id="pilot-form">
+<label>Azienda <input type="text" name="company" required autocomplete="organization"></label>
+<label>La tua email <input type="email" name="email" required autocomplete="email"></label>
+<label>Sorgente di calore (temperatura, portata, ore all'anno) <textarea name="source" rows="4" required></textarea></label>
+<button class="btn" type="submit">Prepara la richiesta</button>
+<p class="note" id="pilot-status" role="status"></p>
+</form>
+</div></section>
+</main>
+<footer><div class="wrap">riORC, Retrofit and Intelligent ORC Copilot. Stime preliminari per studi iniziali, non sostituiscono il progetto esecutivo.<br><a href="methodology.html">Metodo e limiti (EN)</a> &nbsp; <a href="privacy.html">Privacy (EN)</a></div></footer>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/engine.js"></script>
+<script src="assets/js/pfd.js"></script>
+<script src="assets/js/landing.js"></script>
+</body>
+</html>

@@ -38,7 +38,7 @@ def batch(text, backend="auto"):
     rows = list(csv.DictReader(io.StringIO(text.lstrip("\ufeff"))))
     if not rows or len(rows) > MAX_CSV_ROWS:
         raise ValueError(f"CSV needs 1 to {MAX_CSV_ROWS} data rows")
-    cols = ["case", "fluid", "feasible", "w_net", "eta_th", "t_evap", "p_evap", "apr", "capex", "payback", "npv", "error"]
+    cols = ["case", "fluid", "layout", "feasible", "bleed_fraction", "pinch_min", "w_net", "eta_th", "t_evap", "p_evap", "apr", "capex", "payback", "npv", "error"]
     out = io.StringIO()
     w = csv.DictWriter(out, cols, extrasaction="ignore")
     w.writeheader()

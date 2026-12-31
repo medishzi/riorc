@@ -26,11 +26,14 @@ def one(job):
     return key, x, [r[t] for t in TARGETS] if r["feasible"] else None
 
 
-def main(n=1500):
+def main(n=1500, only_missing=False):
     rng = np.random.default_rng(7)
     lo, hi = np.array(list(FEATURES.values()), float).T
-    jobs = [(k, [float(v) for v in x]) for k in FLUIDS for x in lo + rng.random((n, len(lo))) * (hi - lo)]
-    cache = ROOT / f"ml/dataset-{n}.json"   # delete it after changing the physics model
+    out_path = ROOT / "data/surrogate.json"
+    old = json.loads(out_path.read_text()) if only_missing and out_path.exists() else {"fluids": {}}
+    keys = [k for k in FLUIDS if k not in old["fluids"]]
+    jobs = [(k, [float(v) for v in x]) for k in keys for x in lo + rng.random((n, len(lo))) * (hi - lo)]
+    cache = ROOT / f"ml/dataset-{n}-{len(keys)}.json"   # delete it after changing the physics model
     if cache.exists():
         data = json.loads(cache.read_text())
     else:
@@ -39,8 +42,8 @@ def main(n=1500):
             data = pool.map(one, jobs, chunksize=20)
         cache.write_text(json.dumps(data))
         print(f"{len(jobs)} physics solves in {time.time() - t0:.0f} s")
-    model = {"features": list(FEATURES), "range": list(FEATURES.values()), "targets": TARGETS, "fluids": {}}
-    for key in FLUIDS:
+    model = {"features": list(FEATURES), "range": list(FEATURES.values()), "targets": TARGETS, "fluids": old["fluids"]}
+    for key in keys:
         rows = [(x, y) for k, x, y in data if k == key and y]
         X = (np.array([r[0] for r in rows]) - lo) / (hi - lo) * 2 - 1
         Y = np.array([r[1] for r in rows])
@@ -62,8 +65,8 @@ def main(n=1500):
                                 "b": [np.round(b, 6).tolist() for b in net.intercepts_],
                                 "mu": mu.tolist(), "sd": sd.tolist(), "metrics": metrics}
         print(key, len(rows), {k: round(v, 3) for k, v in metrics.items()})
-    (ROOT / "data/surrogate.json").write_text(json.dumps(model))
+    out_path.write_text(json.dumps(model))
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 1500)
+    main(int(sys.argv[1]) if len(sys.argv) > 1 else 1500, "--missing" in sys.argv)

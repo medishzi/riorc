@@ -40,6 +40,28 @@ class Cycle(unittest.TestCase):
     def test_source_outlet_respects_limit(self):
         self.assertGreaterEqual(self.r["t_source_out"], DEFAULTS["t_source_min"] - 1e-6)
 
+    def test_exergy_balance_closes_for_every_layout(self):
+        for layout in ("simple", "closed_fwh", "open_fwh"):
+            for objective in ("power", "efficiency"):
+                r = solve("R1233zdE", {"layout": layout, "objective": objective, "t_source": 165}, "pr")
+                parts = r["exergy_kw"]
+                total = sum(v for k, v in parts.items() if k != "source_total")
+                self.assertAlmostEqual(total / parts["source_total"], 1.0, places=4, msg=(layout, objective))
+                self.assertGreaterEqual(min(parts.values()), -1e-6, (layout, objective))
+
+    def test_pinch_and_bleed_position_respected(self):
+        for layout in ("simple", "closed_fwh", "open_fwh"):
+            r = solve("R245fa", {"layout": layout, "objective": "efficiency", "t_source": 160}, "pr")
+            self.assertGreaterEqual(r["pinch_min"], DEFAULTS["pinch_h"] - 0.05, layout)
+            if layout != "simple":
+                self.assertLess(r["p_bleed"], r["p_evap"])
+                self.assertGreater(r["p_bleed"], r["p_cond"])
+
+    def test_regeneration_raises_efficiency(self):
+        eff = {k: solve("R245fa", {"layout": k, "objective": "efficiency"}, "pr")["eta_th"] for k in ("simple", "closed_fwh", "open_fwh")}
+        self.assertGreater(eff["closed_fwh"], eff["simple"])
+        self.assertGreater(eff["open_fwh"], eff["simple"])
+
     def test_bad_input_rejected(self):
         with self.assertRaises(ValueError):
             solve("R245fa", {"eta_t": 3})

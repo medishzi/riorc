@@ -6,7 +6,9 @@ sys.path.insert(0, str(ROOT / "backend"))
 from riorc.cycle import compare
 
 CASES = [{}, {"t_source": 180, "recup": 0.75, "dp_h": 4}, {"source": "flue_gas", "t_source": 300, "m_source": 6, "t_source_min": 130},
-         {"source": "hot_water", "t_source": 95, "m_source": 20, "t_source_min": 70, "t_cool_in": 10}]
+         {"source": "hot_water", "t_source": 95, "m_source": 20, "t_source_min": 70, "t_cool_in": 10},
+         {"layout": "closed_fwh", "t_source": 170, "objective": "efficiency"},
+         {"layout": "open_fwh", "t_source": 180, "dp_h": 5, "dp_c": 5}]
 
 
 @unittest.skipUnless(shutil.which("node"), "node not installed")
@@ -21,7 +23,9 @@ class Parity(unittest.TestCase):
                 m = mine[r["fluid"]]
                 self.assertEqual(m["feasible"], r["feasible"], (case, r["fluid"]))
                 if m["feasible"]:
-                    for k in ("w_net", "eta_th", "t_evap", "capex", "npv"):
+                    for part, v in m["exergy_kw"].items():
+                        self.assertAlmostEqual(v, r["exergy_kw"][part], delta=abs(v) * 1e-4 + 1e-3, msg=(case, r["fluid"], part))
+                    for k in ("w_net", "eta_th", "t_evap", "capex", "npv", "bleed_fraction", "pinch_min"):
                         self.assertAlmostEqual(m[k], r[k], delta=abs(m[k]) * 1e-4 + 1e-6, msg=(case, r["fluid"], k))
 
 
@@ -29,6 +33,7 @@ class Parity(unittest.TestCase):
 QUESTIONS = ["Best non-flammable replacement for R245fa at 160 °C with 2% pressure drop",
              "بهترین جایگزین غیرقابل اشتعال برای R245fa در دمای ۱۶۰ درجه با افت فشار ۲ درصد",
              "cooling water 15 °C, flue gas at 280 °C, 6 kg/s", "compare isopentane and cyclopentane, hot water 110 C",
+             "closed feedwater heater with cis-2-butene and n-butane at 170 C",
              "pfas-free alternative to R134a, 7000 hours per year, 160 €/MWh, with recuperator"]
 
 

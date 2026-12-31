@@ -3,31 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'self'">
 <title>riORC method: equations, assumptions and limits</title>
-<meta name="description" content="How riORC calculates ORC cycles, what it assumes, how accurate its properties are and where it should not be used.">
+<meta name="description" content="Equations, assumptions, validation status and limits of the riORC cycle model.">
+<link rel="canonical" href="https://riorc.tech/methodology.html">
+<meta property="og:type" content="website"><meta property="og:url" content="https://riorc.tech/methodology.html"><meta property="og:title" content="riORC method: equations, assumptions and limits"><meta property="og:description" content="Equations, assumptions, validation status and limits of the riORC cycle model.">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="index.html">riORC</a><nav aria-label="Main"><a href="index.html">Product</a><a href="app.html">Calculator</a><a href="methodology.html" aria-current="page">Method</a><a href="index.html#pricing">Pricing</a><a href="index.html#pilot">Free pilot</a></nav></div></header>
-
+<header class="top"><div class="wrap"><a class="brand" href="index.html">riORC</a><nav aria-label="Main"><a href="index.html">Product</a><a href="app.html">Calculator</a><a href="methodology.html" aria-current="page">Method</a><a href="index.html#impact">Impact</a><a href="index.html#roadmap">Roadmap</a><a href="index.html#pilot">Free pilot</a></nav></div></header>
 <main class="wrap"><section>
 <h1>Method and limits</h1>
 <h2>Fluid properties</h2>
 <p>The browser uses the Peng-Robinson equation of state with ideal-gas heat capacities taken as linear in temperature, and the Yamada-Gunn form of the Rackett equation for liquid density. The Python server switches to CoolProp reference equations when that library is installed.</p>
 <p>Check of the built-in model at atmospheric pressure. The reference values were entered from general property data and should be confirmed against CoolProp or REFPROP.</p>
 <div class="scroll"><table><thead><tr><th>Fluid</th><th>Boiling point, model °C</th><th>Reference °C</th><th>Latent heat, model kJ/kg</th><th>Reference kJ/kg</th></tr></thead><tbody id="val"></tbody></table></div>
-<h2 style="margin-top:32px">Cycle</h2>
-<p>Subcritical cycle: pump, optional recuperator, preheater, evaporator, superheater, turbine, condenser. Evaporating temperature is chosen to maximise net power. The working-fluid flow is limited by the evaporator pinch and by the minimum source outlet temperature.</p>
+<h2 style="margin-top:32px">Cycle layouts</h2>
+<p>All layouts are subcritical. The design temperature is chosen either for the most net power from the source or for the highest thermal efficiency. The working-fluid flow is limited by the pinch at the onset of boiling, the pinch at the cold end and the minimum source outlet temperature.</p>
+<div class="rows">
+<div><h3>Simple</h3><p>Pump, preheater, evaporator, superheater, turbine, condenser, with an optional recuperator.</p></div>
+<div><h3>Closed feed heater</h3><p>Steam bled between two turbine stages heats the pumped liquid to a set terminal difference below the bleed saturation temperature. The drain is throttled to the condenser. The bleed fraction follows from the energy balance.</p></div>
+<div><h3>Open feed heater</h3><p>Bleed and condensate mix in a vessel and leave as saturated liquid at the bleed pressure, then a second pump raises the pressure. The bleed fraction follows from the energy balance.</p></div>
+</div>
+<p style="margin-top:16px">The bleed pressure is kept strictly between condenser and turbine inlet pressure and is optimised together with the evaporating temperature. Both turbine stages use the same isentropic efficiency.</p>
 <p>Net power is turbine shaft power times generator efficiency, minus pump power divided by a motor efficiency of 0.95. Cooling-system auxiliaries are not deducted.</p>
 <p>Pressure drop raises the pump discharge pressure above the turbine inlet pressure, and raises the turbine back pressure above the condensing pressure. Boiling temperature is taken at the mean evaporator pressure.</p>
+<h2>Exergy balance</h2>
+<p>The reference temperature is the cooling water inlet. The exergy the source holds above it equals net power, plus the exergy still in the leaving source, plus the losses in each component. Automated tests check that this closes for every layout. The condenser entry includes the heat rejected to cooling water.</p>
+<h2>Part load over a year</h2>
+<p>The design is fixed. Turbine mass flow is proportional to inlet pressure divided by the square root of inlet temperature. Evaporating pressure slides until the heat available produces that flow. Isentropic efficiency is the design value times 1 − 0.5 × (1 − load)². A feed heater that cannot work at part load is bypassed. Below 30 % of design flow the unit stops; above the design point spare heat is bypassed. Pinch and relative pressure drops keep their design values. These coefficients are assumptions, to be replaced with expander maps.</p>
+<h2>Uncertainty of the economics</h2>
+<p>Electricity value, investment and delivered energy vary independently on triangular distributions within the ranges you set. 5,000 samples with a fixed seed give the percentiles. The ranges are your judgement, not measured statistics.</p>
+<h2>Viability map</h2>
+<p>Every cell is a complete design at that source temperature and flow, with all other inputs unchanged. With several fluids, the cell shows the one with the highest net present value. The map inherits every limitation of the cost assumptions.</p>
+<h2>Expander pre-selection</h2>
+<p>Volume flows come from the design states; the volume ratio is the specific volume after the turbine divided by that before it; the size parameter is the square root of the ideal outlet volume flow divided by the fourth root of the ideal enthalpy drop. Volume-ratio limits follow published figures (<a href="https://orbi.uliege.be/bitstream/2268/147369/1/p259v2.pdf" rel="noopener">Lemort et al.</a>, <a href="https://bura.brunel.ac.uk/bitstream/2438/20633/1/FullText.pdf" rel="noopener">Brunel review</a>). The power limits for scroll and radial machines are rounded screening choices.</p>
 <h2>Sizing and cost</h2>
+<p>Investment is (heat-exchanger area × unit cost + net power × machine cost × (net power / 100 kW)<sup>−0.3</sup>) × installation factor, with an uplift for A3 fluids, plus a fixed project cost. The exponent and the fixed cost are screening placeholders, chosen so that small plants cost more per kilowatt, in line with published ranges (<a href="https://www.researchgate.net/publication/256496874_Heat_conversion_into_power_using_small_scale_organic_Rankine_cycles" rel="noopener">review of small-scale ORC</a>). They are not a fitted correlation and not quotes.</p>
 <p>Areas come from zone-by-zone log-mean temperature differences with fixed overall heat-transfer coefficients that depend on the source type. CAPEX is area times unit cost plus power times unit cost, multiplied by an installation factor, with an uplift for A3 fluids.</p>
 <h2>What this tool does not do</h2>
 <p>It does not model supercritical cycles, mixtures, turbine off-design behaviour, material compatibility, fluid decomposition temperature or lubricant interaction. Safety class and GWP values must be confirmed against the current edition of the applicable standard and regulation before any design decision. PFAS flags indicate fluorinated molecules and are not a legal classification.</p>
 <p>Validation against the underlying thesis results and against plant measurements is still to be done.</p>
 </section></main>
-<footer><div class="wrap">riORC, Retrofit and Intelligent ORC Copilot. Screening estimates for early-stage studies, not a substitute for detailed design.</div></footer>
-<script src="assets/js/data.js"></script><script src="assets/js/engine.js"></script><script src="assets/js/method.js"></script>
+<footer><div class="wrap">riORC, Retrofit and Intelligent ORC Copilot. Screening estimates for early-stage studies, not a substitute for detailed design.<br><a href="methodology.html">Method and limits</a> &nbsp; <a href="privacy.html">Privacy</a></div></footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/engine.js"></script>
+<script src="assets/js/method.js"></script>
 </body>
 </html>

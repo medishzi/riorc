@@ -6,7 +6,8 @@
   var NAMES = { R245fa: "r245fa|245fa", R1233zdE: "1233zd", R1336mzzZ: "1336mzz", R1224ydZ: "1224yd",
     R1234zeZ: "1234ze\\s*\\(?z", R1234zeE: "1234ze(?!\\s*\\(?z)", R134a: "134a", Isopentane: "isopentane|ایزوپنتان",
     nPentane: "n-?pentane|(?<!iso)(?<!cyclo)pentane|نرمال\\s*پنتان", Isobutane: "isobutane|isobutano|ایزوبوتان",
-    Cyclopentane: "cyclopentane|ciclopentano|سیکلوپنتان" };
+    Cyclopentane: "cyclopentane|ciclopentano|سیکلوپنتان",
+    nButane: "n-?butane|(?<!iso)(?<!iso-)(?<!n-)\\bbutane|نرمال\\s*بوتان", cis2Butene: "cis-?2-?butene", trans2Butene: "trans-?2-?butene" };
   var NONFLAM = /non[- ]?flammable|not flammable|non[- ]?infiammabil|غیر\s*قابل\s*اشتعال|غیر\s*اشتعال|اشتعال\s*ناپذیر|\ba1\b/;
   var REPLACE = /replac|alternative|substitut|sostitu|alternativ|جایگزین|به\s*جای|به\s*جا/;
   var NOPFAS = /pfas[- ]?free|no pfas|without pfas|senza pfas|بدون\s*pfas/;
@@ -41,6 +42,8 @@
       if (inputs.t_source_min === undefined) inputs.t_source_min = Math.min(70, (inputs.t_source || 100) - 20);
     } else if (/thermal oil|olio diatermico|روغن/.test(q)) inputs.source = "thermal_oil";
     if (/recuperat|regenerat|بازیاب/.test(q)) inputs.recup = 0.75;
+    if (/open\s*(?:feed|fwh)/.test(q)) inputs.layout = "open_fwh";
+    else if (/closed\s*(?:feed|fwh)/.test(q)) inputs.layout = "closed_fwh";
     var named = Object.keys(NAMES).filter(function (k) { return new RegExp(NAMES[k]).test(q); });
     var out = { inputs: inputs, fluids: named, notes: notes, lang: /[\u0600-\u06ff]/.test(question) ? "fa" : "en",
       non_flammable: NONFLAM.test(q), no_pfas: NOPFAS.test(q), replace: null };

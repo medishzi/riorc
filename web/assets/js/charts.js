@@ -37,7 +37,8 @@
     body += '<path d="' + path(c.slice(0, i3 + 1), f.X, f.Y) + '" fill="none" stroke="#c8402a" stroke-width="2.6"/>';
     body += '<path d="' + path(c.slice(i3, i4 + 1), f.X, f.Y) + '" fill="none" stroke="#151e4a" stroke-width="2.6"/>';
     body += '<path d="' + path(c.slice(i4), f.X, f.Y) + '" fill="none" stroke="#1d68ad" stroke-width="2.6"/>';
-    [["1", -12, 14], ["2", -12, -5], ["3", 9, -5], ["4", 10, 4]].forEach(function (k) {
+    if (d.bleed) body += '<path d="' + path(d.bleed, f.X, f.Y) + '" fill="none" stroke="#9a6a00" stroke-width="2" stroke-dasharray="5 3"/>';
+    [["1", -12, 14], ["2", -12, -5], ["3", 9, -5], ["4", 10, 4]].concat(d.bleed ? [["b", 11, 4]] : []).forEach(function (k) {
       var p = L[k[0]];
       body += '<circle cx="' + f.X(p[0]) + '" cy="' + f.Y(p[1]) + '" r="4" fill="#151e4a"/><text x="' + (f.X(p[0]) + k[1]) + '" y="' + (f.Y(p[1]) + k[2]) + '" fill="#151e4a" font-weight="600" text-anchor="middle">' + k[0] + "</text>";
     });
@@ -66,5 +67,47 @@
     front.forEach(function (p) { body += '<circle cx="' + f.X(p.capex / 1000) + '" cy="' + f.Y(p.eta_th) + '" r="4.5" fill="#c8402a"><title>' + esc(p.label + ": " + p.eta_th.toFixed(2) + " %, €" + Math.round(p.capex)) + "</title></circle>"; });
     return svg(560, 300, body, "Pareto front of efficiency against investment");
   }
-  root.RIORC_CHARTS = { ts: ts, lines: lines, pareto: pareto, esc: esc };
+  function tq(rows, pinch) {
+    var xs = rows.map(function (r) { return r[0]; }), x1 = Math.max.apply(null, xs);
+    var y0 = Math.min.apply(null, rows.map(function (r) { return r[2]; })) - 10, y1 = Math.max.apply(null, rows.map(function (r) { return r[1]; })) + 10;
+    var f = frame(560, 380, 0, x1, y0, y1, "heat transferred, kW", "temperature T, °C"), body = f.grid;
+    body += '<path d="' + path(rows.map(function (r) { return [r[0], r[1]]; }), f.X, f.Y) + '" fill="none" stroke="#c8402a" stroke-width="2.6"/>';
+    body += '<path d="' + path(rows.map(function (r) { return [r[0], r[2]]; }), f.X, f.Y) + '" fill="none" stroke="#151e4a" stroke-width="2.6"/>';
+    var m = rows.reduce(function (a, b) { return b[1] - b[2] < a[1] - a[2] ? b : a; });
+    body += '<line x1="' + f.X(m[0]) + '" x2="' + f.X(m[0]) + '" y1="' + f.Y(m[1]) + '" y2="' + f.Y(m[2]) + '" stroke="#8a5a00" stroke-width="2" stroke-dasharray="3 3"/>';
+    body += '<text x="' + (f.X(m[0]) + 7) + '" y="' + (f.Y((m[1] + m[2]) / 2) + 4) + '" fill="#8a5a00">pinch ' + pinch.toFixed(1) + " K</text>";
+    body += '<text x="60" y="24" fill="#c8402a">heat source</text><text x="60" y="42" fill="#151e4a">working fluid</text>';
+    return svg(560, 380, body, "Temperature against heat transferred, minimum difference " + pinch.toFixed(1) + " kelvin");
+  }
+
+  var PARTS = [["net_power", "Net electric power"], ["exhaust", "Left in the leaving source"], ["evaporator", "Evaporator"], ["condenser", "Condenser and cooling water"],
+    ["turbine", "Turbine"], ["feed_heater", "Feed heater"], ["valve", "Drain valve"], ["recuperator", "Recuperator"], ["pumps", "Pumps"], ["generator_motor", "Generator and motors"]];
+  function exergy(x) {
+    var rows = PARTS.filter(function (p) { return x[p[0]] > 0.05; }).map(function (p) {
+      var share = 100 * x[p[0]] / x.source_total;
+      return '<tr><th scope="row">' + p[1] + '</th><td><span class="bar ' + (p[0] === "net_power" ? "good" : "") + '" style="width:' + share.toFixed(1) + '%"></span></td><td>' + x[p[0]].toFixed(1) + " kW</td><td>" + share.toFixed(1) + " %</td></tr>";
+    }).join("");
+    return '<table class="exergy"><caption>Source exergy: ' + x.source_total.toFixed(0) + " kW</caption><tbody>" + rows + "</tbody></table>";
+  }
+  /* energy-quality flow: where the source exergy ends up */
+  function sankey(x) {
+    var total = x.source_total;
+    var all = PARTS.map(function (p) { return { key: p[0], name: p[1], v: x[p[0]] }; }).filter(function (p) { return p.v > 0.05; });
+    var main = all.filter(function (p) { return p.key === "net_power" || p.v >= 0.025 * total; }).sort(function (a, b) { return (b.key === "net_power") - (a.key === "net_power") || b.v - a.v; });
+    var rest = all.filter(function (p) { return main.indexOf(p) < 0; }).reduce(function (s, p) { return s + p.v; }, 0);
+    if (rest > 0.05) main.push({ key: "other", name: "Other losses", v: rest });
+    var W = 720, H = 360, gap = 16, scale = (H - 20 - gap * (main.length - 1)) / total, yl = 10 + gap * (main.length - 1) / 2, y = 10, body = "";
+    main.forEach(function (p) {
+      var h = p.v * scale, color = p.key === "net_power" ? "#1c6b47" : p.key === "exhaust" ? "#c8402a" : "#8a93b3";
+      var y0 = yl, y1 = y, x0 = 130, x1 = 430, mx = (x0 + x1) / 2;
+      body += '<path d="M' + x0 + " " + y0 + "C" + mx + " " + y0 + " " + mx + " " + y1 + " " + x1 + " " + y1 + "L" + x1 + " " + (y1 + h) + "C" + mx + " " + (y1 + h) + " " + mx + " " + (y0 + h) + " " + x0 + " " + (y0 + h) + 'Z" fill="' + color + '" opacity=".42"/>';
+      body += '<rect x="' + x1 + '" y="' + y1 + '" width="10" height="' + Math.max(h, 1.5) + '" fill="' + color + '"/>';
+      body += '<text x="' + (x1 + 18) + '" y="' + (y1 + h / 2 + 4) + '" fill="#151e4a">' + p.name + ", " + p.v.toFixed(0) + " kW (" + (100 * p.v / total).toFixed(0) + " %)</text>";
+      yl += h; y += h + gap;
+    });
+    body += '<rect x="120" y="' + (10 + gap * (main.length - 1) / 2) + '" width="10" height="' + total * scale + '" fill="#151e4a"/>';
+    body += '<text x="112" y="' + (H / 2 - 4) + '" text-anchor="end" fill="#151e4a" font-weight="600">Heat source</text><text x="112" y="' + (H / 2 + 13) + '" text-anchor="end">' + total.toFixed(0) + " kW exergy</text>";
+    return svg(W, H, body, "Flow of source exergy: " + main.map(function (p) { return p.name + " " + p.v.toFixed(0) + " kW"; }).join(", "));
+  }
+  root.RIORC_CHARTS = { ts: ts, lines: lines, pareto: pareto, tq: tq, exergy: exergy, sankey: sankey, esc: esc };
 })(window);

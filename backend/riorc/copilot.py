@@ -13,7 +13,9 @@ NUM = r"(\d+(?:\.\d+)?)"
 NAMES = {"R245fa": "r245fa|245fa", "R1233zdE": "1233zd", "R1336mzzZ": "1336mzz", "R1224ydZ": "1224yd",
          "R1234zeZ": r"1234ze\s*\(?z", "R1234zeE": r"1234ze(?!\s*\(?z)", "R134a": "134a", "Isopentane": "isopentane|ایزوپنتان",
          "nPentane": r"n-?pentane|(?<!iso)(?<!cyclo)pentane|نرمال\s*پنتان", "Isobutane": "isobutane|isobutano|ایزوبوتان",
-         "Cyclopentane": "cyclopentane|ciclopentano|سیکلوپنتان"}
+         "Cyclopentane": "cyclopentane|ciclopentano|سیکلوپنتان",
+         "nButane": r"n-?butane|(?<!iso)(?<!iso-)(?<!n-)\bbutane|نرمال\s*بوتان", "cis2Butene": "cis-?2-?butene",
+         "trans2Butene": "trans-?2-?butene"}
 NONFLAM = r"non[- ]?flammable|not flammable|non[- ]?infiammabil|غیر\s*قابل\s*اشتعال|غیر\s*اشتعال|اشتعال\s*ناپذیر|\ba1\b"
 REPLACE = r"replac|alternative|substitut|sostitu|alternativ|جایگزین|به\s*جای|به\s*جا"
 NOPFAS = r"pfas[- ]?free|no pfas|without pfas|senza pfas|بدون\s*pfas"
@@ -57,6 +59,10 @@ def parse(question):
         inputs["source"] = "thermal_oil"
     if re.search(r"recuperat|regenerat|بازیاب", q):
         inputs["recup"] = 0.75
+    if re.search(r"open\s*(?:feed|fwh)", q):
+        inputs["layout"] = "open_fwh"
+    elif re.search(r"closed\s*(?:feed|fwh)", q):
+        inputs["layout"] = "closed_fwh"
 
     named = [k for k, rx in NAMES.items() if re.search(rx, q)]
     flags = {"non_flammable": bool(re.search(NONFLAM, q)), "no_pfas": bool(re.search(NOPFAS, q)),

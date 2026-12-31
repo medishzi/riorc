@@ -3,57 +3,121 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>riORC: ORC retrofit screening for waste heat recovery</title>
-<meta name="description" content="Compare working fluids, pressure drops and investment for 10 to 150 kW ORC waste-heat recovery, in your browser.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'self'">
+<title>riORC: ORC waste heat recovery screening</title>
+<meta name="description" content="Screen Organic Rankine Cycle retrofits: working fluids, cycle layouts, pressure drops, exergy losses and payback.">
+<link rel="canonical" href="https://riorc.tech/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://riorc.tech/"><meta property="og:title" content="riORC: ORC waste heat recovery screening"><meta property="og:description" content="Screen Organic Rankine Cycle retrofits: working fluids, cycle layouts, pressure drops, exergy losses and payback.">
+<link rel="alternate" hreflang="en" href="https://riorc.tech/">
+<link rel="alternate" hreflang="it" href="https://riorc.tech/it.html">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="index.html">riORC</a><nav aria-label="Main"><a href="index.html" aria-current="page">Product</a><a href="app.html">Calculator</a><a href="methodology.html">Method</a><a href="index.html#pricing">Pricing</a><a href="index.html#pilot">Free pilot</a></nav></div></header>
-
+<header class="top"><div class="wrap"><a class="brand" href="index.html">riORC</a><nav aria-label="Main"><a href="index.html" aria-current="page">Product</a><a href="app.html">Calculator</a><a href="methodology.html">Method</a><a href="index.html#impact">Impact</a><a href="index.html#roadmap">Roadmap</a><a href="index.html#pilot">Free pilot</a><a href="it.html" lang="it" hreflang="it">Italiano</a></nav></div></header>
 <main>
-<section><div class="wrap hero">
+<div class="band"><div class="wrap">
+<div class="hero">
 <div>
-<h1>Choose the right fluid before you pay for the engineering</h1>
-<p class="lead">riORC screens Organic Rankine Cycle retrofits from 10 to 150 kW: replacement fluids for R245fa, real pressure drops, exchanger area and investment, in seconds.</p>
+<h1>Waste heat into electricity, screened before you pay for engineering</h1>
+<p class="lead">riORC models Organic Rankine Cycle retrofits from 10 to 150 kW and above: working fluid, cycle layout, pressure drops, pinch points, exergy losses and payback, in your browser.</p>
 <p><a class="btn" href="app.html">Open the calculator</a> <a class="btn alt" href="#pilot">Ask for a free pilot audit</a></p>
 </div>
-<figure class="figure">
-<div class="field"><label for="hero-t">Heat source temperature <output id="hero-t-out">150 °C</output></label><input id="hero-t" type="range" min="100" max="220" value="150"></div>
-<div id="hero-ts"></div>
+<div class="plant">
+<div class="switches">
+<div class="field"><label for="hero-t">Heat source temperature <output id="hero-t-out">160 °C</output></label><input id="hero-t" type="range" min="110" max="220" value="160"></div>
+<fieldset class="seg" id="hero-layout"><legend>Cycle layout</legend><button type="button" data-v="simple" aria-pressed="false">Simple</button><button type="button" data-v="closed_fwh" aria-pressed="false">Closed feed heater</button><button type="button" data-v="open_fwh" aria-pressed="true">Open feed heater</button></fieldset>
+<fieldset class="seg" id="hero-objective"><legend>Design for</legend><button type="button" data-v="power" aria-pressed="true">Most power</button><button type="button" data-v="efficiency" aria-pressed="false">Highest efficiency</button></fieldset>
+</div>
+<p class="swipe">Swipe the diagram sideways to see the whole plant.</p>
+<div id="hero-pfd"></div>
 <dl class="readout" id="hero-read" aria-live="polite"></dl>
-<figcaption class="note">Calculated live: thermal oil at 8 kg/s, 2 % pressure drop, best non-flammable fluid for net power.</figcaption>
-</figure>
-</div></section>
+<p class="sub note" style="color:#aab4d8">Live calculation: thermal oil at 8 kg/s, R1233zd(E), 2 % pressure drop. Switch the design goal to see how a more efficient cycle can deliver less electricity.</p>
+</div>
+</div>
+</div></div>
+
 <section><div class="wrap">
 <h2>Three expensive questions, answered early</h2>
 <div class="rows">
-<div><h3>What replaces R245fa?</h3><p>R245fa has a high global warming potential. Compare it with HFO, HCFO and hydrocarbon candidates on power, safety class, GWP and PFAS status side by side.</p></div>
-<div><h3>What do pressure drops cost you?</h3><p>Textbook cycles assume ideal exchangers. Set 0 to 5 % loss in the preheater, evaporator and condenser and see the change in net power for each fluid.</p></div>
-<div><h3>Is it worth the investment?</h3><p>Exchanger areas, the area-per-power index, CAPEX, payback and a Pareto front of efficiency against cost, with every cost assumption open for you to edit.</p></div>
+<div><h3>What replaces R245fa?</h3><p>Fourteen candidate fluids, hydrofluoroolefins and hydrocarbons, compared on power, safety class, global warming potential and PFAS flag.</p></div>
+<div><h3>Which plant layout is worth building?</h3><p>Simple, recuperated, closed feed heater and open feed heater on the same heat source, each with its own optimum. More efficiency does not always mean more electricity, and riORC shows the difference.</p></div>
+<div><h3>Where is the energy lost?</h3><p>An exergy balance that accounts for every kilowatt the source offers, so the next euro goes to the component that matters.</p></div>
 </div>
 </div></section>
-<section id="pricing"><div class="wrap">
-<h2>Pricing</h2>
+
+<section><div class="wrap">
+<h2>How a screening study runs</h2>
+<ol class="steps">
+<li><h3>Describe the heat</h3><p>Source type, temperature, flow, lowest outlet temperature and running hours.</p></li>
+<li><h3>Compare designs</h3><p>Each fluid and layout is optimised with pinch and pressure-drop limits enforced.</p></li>
+<li><h3>Test the economics</h3><p>Exchanger areas, investment, payback and net present value on your own prices.</p></li>
+<li><h3>Hand over a report</h3><p>Print or save as PDF with your client's name and logo.</p></li>
+</ol>
+</div></section>
+
+<section id="impact"><div class="wrap">
+<h2>What one plant could deliver</h2>
+<div class="impact">
+<form id="impact-form">
+<div class="field"><label for="i-t">Heat source temperature, °C</label><input type="number" id="i-t" value="180" min="100" max="300"></div>
+<div class="field"><label for="i-m">Thermal oil flow, kg/s</label><input type="number" id="i-m" value="6" min="0.5" max="50" step="0.5"></div>
+<div class="field"><label for="i-h">Running hours per year</label><input type="number" id="i-h" value="7000" min="100" max="8760" step="100"></div>
+<div class="field"><label for="i-f">Grid emission factor, kg CO₂ per kWh</label><input type="number" id="i-f" value="0.20" min="0" max="1.2" step="0.01"></div>
+</form>
+<div>
+<dl class="readout" id="impact-out" aria-live="polite"></dl>
+<p class="note">Assumes the electricity replaces grid consumption. The default factor is close to the Italian figure in <a href="https://www.isprambiente.gov.it/resolveuid/a22f1ad7f5444073906015761c312f92" rel="noopener">ISPRA report 430/2026</a>; change it for your country. This is an estimate, not a measured saving.</p>
+</div>
+</div>
+</div></section>
+
+<section><div class="wrap">
+<h2>What is verified today</h2>
+<p>Reviewers and engineers should know exactly how far to trust a number.</p>
+<div class="scroll"><table class="status"><tbody>
+<tr><th scope="row">Energy and exergy balances close for every layout</th><td>Verified</td><td>Automated tests</td></tr>
+<tr><th scope="row">Browser and Python engines give the same results</th><td>Verified</td><td>Automated tests</td></tr>
+<tr><th scope="row">Boiling points and latent heats of the fluids</th><td>Checked</td><td>Against general reference values, <a href="methodology.html">see the table</a></td></tr>
+<tr><th scope="row">Cycle results against CoolProp or REFPROP</th><td>Planned</td><td>Next validation step</td></tr>
+<tr><th scope="row">Part-load model</th><td>Simplified</td><td>Sliding pressure with a fixed turbine; not yet compared with a real unit</td></tr>
+<tr><th scope="row">Results against plant measurements</th><td>Not yet</td><td>The purpose of the pilot audits</td></tr>
+<tr><th scope="row">Equipment costs</th><td>Placeholders</td><td>Editable, to be replaced with supplier quotes</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section id="roadmap"><div class="wrap">
+<h2>Roadmap</h2>
 <div class="rows">
-<div><h3>Feasibility report<br>€500 to €2,000 per project</h3><p>For ESCOs and for ceramic, glass and food plants: a reviewed waste-heat recovery study for your site and operating data.</p></div>
-<div><h3>Professional subscription<br>€79 to €299 per month</h3><p>For consultancies and designers: live calculator, fluid database, pressure-drop comparison, CSV batch upload and PDF reports with your client's brand. A limited free tier stays available.</p></div>
-<div><h3>API licence<br>Annual, by units or calls</h3><p>For turbine, pump and exchanger makers who want the calculation core inside their own quotation software.</p></div>
+<div><h3>Working now</h3><p>Screening calculator, 14 fluids, four layouts, exergy analysis, a year of part-load operation, payback uncertainty, expander pre-selection, a viability map across heat sources, Pareto front, batch CSV and client reports.</p></div>
+<div><h3>Next</h3><p>Validation against reference property data and published cases; pilot audits with consultants and industrial plants; supplier-based cost correlations.</p></div>
+<div><h3>Later</h3><p>Fluid mixtures and a licensed calculation API for equipment makers.</p></div>
 </div>
-<p class="note">Planned prices. Online payment is not yet enabled; the calculator on this site is open while the pilot runs.</p>
+<h2 style="margin-top:40px">Planned pricing</h2>
+<div class="rows">
+<div><h3>Feasibility report</h3><p>€500 to €2,000 per project, for energy service companies and industrial plants.</p></div>
+<div><h3>Professional subscription</h3><p>€79 to €299 per month, with a limited free tier.</p></div>
+<div><h3>API licence</h3><p>Annual, by units or calls, for turbine, pump and exchanger makers.</p></div>
+</div>
 </div></section>
+
 <section id="pilot"><div class="wrap split">
-<div><h2>Free pilot audit</h2><p>We are looking for three consultancies or plants to test riORC on a real case. You get a screening study; we ask for honest feedback.</p><p>The computational core started from thesis research at the University of Padova.</p></div>
+<div><h2>Free pilot audit</h2><p>We are looking for three consultancies or plants to test riORC on a real case. You get a screening study; we ask for honest feedback.</p>
+<h3 style="margin-top:28px">Who is behind it</h3><p>riORC is developed by Mehdi, building on thesis research on ORC cycles at the University of Padova. It is an independent project, not an official University product.</p></div>
 <form class="pilot" id="pilot-form">
-<label>Company <input type="text" name="company" required></label>
-<label>Your email <input type="email" name="email" required></label>
+<label>Company <input type="text" name="company" required autocomplete="organization"></label>
+<label>Your email <input type="email" name="email" required autocomplete="email"></label>
 <label>Heat source (temperature, flow, hours per year) <textarea name="source" rows="4" required></textarea></label>
 <button class="btn" type="submit">Prepare request</button>
 <p class="note" id="pilot-status" role="status"></p>
 </form>
 </div></section>
 </main>
-<footer><div class="wrap">riORC, Retrofit and Intelligent ORC Copilot. Screening estimates for early-stage studies, not a substitute for detailed design.</div></footer>
-<script src="assets/js/config.js"></script><script src="assets/js/data.js"></script><script src="assets/js/engine.js"></script><script src="assets/js/charts.js"></script><script src="assets/js/landing.js"></script>
+<footer><div class="wrap">riORC, Retrofit and Intelligent ORC Copilot. Screening estimates for early-stage studies, not a substitute for detailed design.<br><a href="methodology.html">Method and limits</a> &nbsp; <a href="privacy.html">Privacy</a></div></footer>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/engine.js"></script>
+<script src="assets/js/pfd.js"></script>
+<script src="assets/js/landing.js"></script>
 </body>
 </html>

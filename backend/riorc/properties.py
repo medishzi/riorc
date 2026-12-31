@@ -126,7 +126,8 @@ class CoolPropFluid:
     backend = "CoolProp"
     NAMES = {"R245fa": "R245fa", "R1233zdE": "R1233zd(E)", "R1336mzzZ": "R1336mzz(Z)", "R1224ydZ": "R1224yd(Z)",
              "R1234zeZ": "R1234ze(Z)", "R1234zeE": "R1234ze(E)", "R134a": "R134a", "Isopentane": "Isopentane",
-             "nPentane": "n-Pentane", "Isobutane": "IsoButane", "Cyclopentane": "Cyclopentane"}
+             "nPentane": "n-Pentane", "Isobutane": "IsoButane", "Cyclopentane": "Cyclopentane",
+             "nButane": "n-Butane", "cis2Butene": "cis-2-Butene", "trans2Butene": "trans-2-Butene"}
 
     def __init__(self, key):
         from CoolProp.CoolProp import PropsSI
